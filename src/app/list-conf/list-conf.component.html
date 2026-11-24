@@ -1,0 +1,45 @@
+<section class="section-card border-teal">
+  <div class="section-icon bg-teal-soft">
+    <i class="bi bi-calendar-event-fill"></i>
+  </div>
+  <div class="section-body">
+    <h3>Liste des conférences à venir</h3>
+    <p class="text-muted mb-3">Cliquez sur une conférence pour afficher ses détails.</p>
+
+    <input
+      type="text"
+      class="form-control mb-4"
+      placeholder="Taper le titre de la conférence"
+      [(ngModel)]="searchText" />
+
+    @if (filteredConferences.length > 0) {
+    <div class="row g-3">
+      @for (conf of filteredConferences; track conf.id) {
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="conf-card">
+          <h5 class="conf-title">{{ conf.title | uppercase }}</h5>
+
+          <p class="mb-1"><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
+          <p class="mb-1"><strong>Lieu :</strong> {{ conf.place }}</p>
+          <p class="mb-3">
+            <strong>Places restantes :</strong>
+            {{ conf.maxParticipants - conf.nbParticipants }}
+          </p>
+
+          <div class="mt-auto">
+            <button
+              [class]="buttonClass(conf)"
+              [disabled]="conf.nbParticipants >= conf.maxParticipants"
+              (click)="register(conf)">
+              S'inscrire
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="alert alert-info mb-0">Aucune conférence enregistrée.</div>
+    }
+  </div>
+</section>
