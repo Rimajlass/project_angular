@@ -1,15 +1,17 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { Conference } from '../models/conference.model';
 import { ConferenceService } from '../services/conference-service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   selector: 'app-detail-confernce',
   styleUrl: './detail-confernce.css',
   templateUrl: './detail-confernce.html',
 })
-export class DetailConfernce {
+export class DetailConfernce implements OnInit {
   conference?: Conference;
   constructor(
     private conferenceService: ConferenceService,
