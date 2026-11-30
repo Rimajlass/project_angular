@@ -1,38 +1,40 @@
-import { Component } from '@angular/core';
-import { UserProfile } from '../user-profile/user-profile';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Conference } from '../models/conference.model';
+import { ConferenceService } from '../services/conference-service';
 import { FriendsList } from '../friends-list/friends-list';
 import { Notifications } from '../notifications/notifications';
-import { ListConfComponent } from '../list-conf/list-conf.component';
+import { UserProfile } from '../user-profile/user-profile';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [UserProfile, FriendsList, Notifications, ListConfComponent],
-  template: `
-    <main>
-      <app-user-profile id="profil"></app-user-profile>
-      <app-friends-list id="amis"></app-friends-list>
-      <app-notifications id="notifications"></app-notifications>
-      <app-list-conf id="conferences"></app-list-conf>
-    </main>
-  `,
-  styles: [`
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-
-    main > * { scroll-margin-top: 5rem; }
-
-    @media (max-width: 575px) {
-      main { padding: 1.25rem .85rem 2rem; }
-    }
-  `],
+  imports: [CommonModule, FormsModule, UserProfile, FriendsList, Notifications],
+  templateUrl: './home.html',
+  styleUrl: './home.css',
 })
-export class HomeComponent {}
+export class Home implements OnInit {
+  list: Conference[] = [];
+  searchTitle = '';
+  title = 'home';
+
+  constructor(private readonly confService: ConferenceService) {}
+
+  ngOnInit(): void {
+    this.list = this.confService.list;
+  }
+
+  get filteredConferences(): Conference[] {
+    return this.list.filter((conf) => this.matchesSearch(conf.title));
+  }
+
+  participate(conf: Conference): void {
+    this.confService.participate(conf);
+  }
+
+  matchesSearch(title: string): boolean {
+    const search = this.searchTitle.trim().toLowerCase();
+    return !search || title.toLowerCase().includes(search);
+  }
+}

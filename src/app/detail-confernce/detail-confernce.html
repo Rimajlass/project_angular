@@ -1,0 +1,21 @@
+<main class="detail-page">
+  @if (conference; as item) {
+    <section class="section-card border-teal">
+      <div class="section-body">
+        <p class="eyebrow">DÉTAILS DE LA CONFÉRENCE</p>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <p><strong>Date :</strong> {{ item.date | date: 'dd/MM/yyyy' }}</p>
+        <p><strong>Lieu :</strong> {{ item.place }}</p>
+        <p>
+          <strong>Places restantes :</strong>
+          {{ item.maxParticipants - item.nbParticipants }}
+        </p>
+        <a class="btn btn-outline-primary" routerLink="/list">Retour à la liste</a>
+      </div>
+    </section>
+  } @else {
+    <p class="alert alert-warning">Cette conférence est introuvable.</p>
+    <a class="btn btn-primary" routerLink="/list">Retour à la liste</a>
+  }
+</main>

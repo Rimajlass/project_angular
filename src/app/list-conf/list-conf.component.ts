@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference.model';
+import { ConferenceService } from '../services/conference-service';
 
 @Component({
   selector: 'app-list-conf',
@@ -10,47 +11,15 @@ import { Conference } from '../models/conference.model';
   templateUrl: './list-conf.component.html',
   styleUrl: './list-conf.component.css',
 })
-export class ListConfComponent {
+export class ListConfComponent implements OnInit {
   searchText = '';
+  conferences: Conference[] = [];
 
-  conferences: Conference[] = [
-    {
-      id: 1,
-      title: 'Angular Summit 2027',
-      description: 'Le sommet annuel sur Angular.',
-      date: new Date('2027-11-15'),
-      place: 'Tunis',
-      maxParticipants: 120,
-      nbParticipants: 95,
-    },
-    {
-      id: 2,
-      title: 'Web Workshop',
-      description: 'Journée dédiée à .....',
-      date: new Date('2027-11-30'),
-      place: 'Sousse',
-      maxParticipants: 50,
-      nbParticipants: 44,
-    },
-    {
-      id: 3,
-      title: 'AI Conference',
-      description: 'Conférence sur le ......',
-      date: new Date('2027-12-20'),
-      place: 'Tunis',
-      maxParticipants: 80,
-      nbParticipants: 80,
-    },
-    {
-      id: 4,
-      title: 'Cloud & DevOps Meetup',
-      description: 'Rencontre autour du cloud et du DevOps.',
-      date: new Date('2027-12-27'),
-      place: 'Ariana',
-      maxParticipants: 30,
-      nbParticipants: 22,
-    },
-  ];
+  constructor(private readonly confService: ConferenceService) {}
+
+  ngOnInit(): void {
+    this.conferences = this.confService.list;
+  }
 
   get filteredConferences(): Conference[] {
     const text = this.searchText.toLowerCase().trim();
@@ -58,9 +27,7 @@ export class ListConfComponent {
   }
 
   register(conf: Conference): void {
-    if (conf.nbParticipants < conf.maxParticipants) {
-      conf.nbParticipants++;
-    }
+    this.confService.participate(conf);
   }
 
   buttonClass(conf: Conference): string {

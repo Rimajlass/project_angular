@@ -1,0 +1,13 @@
+.detail-page {
+  flex: 1;
+  width: min(100% - 2rem, 900px);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.eyebrow {
+  color: #2866bd;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
