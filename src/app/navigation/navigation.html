@@ -1,11 +1,13 @@
 <nav class="site-nav" aria-label="Navigation principale">
   <div class="container">
     <ul class="nav nav-pills justify-content-center">
-      <li class="nav-item"><a class="nav-link active" href="#accueil" aria-current="page">Accueil</a></li>
-      <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
-      <li class="nav-item"><a class="nav-link" href="#conferences">Conférences</a></li>
-      <li class="nav-item"><a class="nav-link" href="#amis">Amis</a></li>
-      <li class="nav-item"><a class="nav-link" href="#notifications">Notifications</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/app" fragment="accueil">Accueil</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/app" fragment="profil">Profil</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/list">Conférences</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/app" fragment="amis">Amis</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/app" fragment="notifications">Notifications</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/not-found" fragment="users">User</a></li>
+
     </ul>
   </div>
 </nav>
