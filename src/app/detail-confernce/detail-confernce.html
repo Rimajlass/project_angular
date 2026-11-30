@@ -4,6 +4,9 @@
       <div class="section-body">
         <p class="eyebrow">DÉTAILS DE LA CONFÉRENCE</p>
         <h2>{{ item.title }}</h2>
+        @if (item.picture) {
+          <img class="detail-image" [src]="item.picture" [alt]="item.title" />
+        }
         <p>{{ item.description }}</p>
         <p><strong>Date :</strong> {{ item.date | date: 'dd/MM/yyyy' }}</p>
         <p><strong>Lieu :</strong> {{ item.place }}</p>

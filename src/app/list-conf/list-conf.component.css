@@ -9,6 +9,16 @@
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
+.conf-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-bottom: 1rem;
+  border-radius: 11px;
+  object-fit: cover;
+  background: #e8eef7;
+}
+
 .conf-card:hover {
   border-color: #a9c7e8;
   box-shadow: 0 .6rem 1.35rem rgba(27, 58, 99, .1);
